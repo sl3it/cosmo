@@ -731,12 +731,58 @@
        Пример:
          1: [{ name: "Bilet_01_Schematic.dch", path: "schemes/bilet_01.dch", desc: "Схема DipTrace" }]
        ========================================================================== */
-    const SCHEMATIC_FILES = {
-      1: [{ name: "Билет-01.zip", path: "schemes/Билет-01.zip", type: "application/zip", desc: "Архив схемы к билету №1" }],
-      2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 10: [],
-      11: [], 12: [], 13: [], 14: [], 15: [], 16: [], 17: [], 18: [], 19: [], 20: [],
-      21: [], 22: [], 23: [], 24: [], 25: [], 26: []
-    };
+    // Файлы автоматически загружаются из публичной папки schemes/ репозитория GitHub.
+    // Имена вида "Билет 02.7z", "Билет-01.zip" привязываются к соответствующим билетам.
+    const SCHEMATIC_FILES = Object.fromEntries(
+      Array.from({ length: 26 }, (_, i) => [i + 1, []])
+    );
+
+    async function loadSchematicFiles() {
+      const apiUrl = "https://api.github.com/repos/sl3it/cosmo/contents/schemes?ref=main";
+      try {
+        const response = await fetch(apiUrl, {
+          headers: { "Accept": "application/vnd.github+json" },
+          cache: "no-store"
+        });
+        if (!response.ok) throw new Error("GitHub API: " + response.status);
+        const entries = await response.json();
+
+        for (const entry of entries) {
+          if (entry.type !== "file") continue;
+          const match = entry.name.match(/^билет[\s_-]*0*(\d{1,2})\.(7z|zip|dch|dip|png|jpe?g|pdf)$/i);
+          if (!match) continue;
+          const ticketId = Number(match[1]);
+          if (ticketId < 1 || ticketId > 26) continue;
+
+          const ext = match[2].toLowerCase();
+          const mime = ext === "zip" ? "application/zip"
+            : ext === "7z" ? "application/x-7z-compressed"
+            : ext === "pdf" ? "application/pdf"
+            : ["png", "jpg", "jpeg"].includes(ext) ? "image/" + (ext === "jpg" ? "jpeg" : ext)
+            : "application/octet-stream";
+
+          SCHEMATIC_FILES[ticketId].push({
+            name: entry.name,
+            path: entry.download_url || ("https://raw.githubusercontent.com/sl3it/cosmo/main/schemes/" + encodeURIComponent(entry.name)),
+            type: mime,
+            desc: "Файл схемы из GitHub"
+          });
+        }
+
+        // Стабильный порядок файлов по имени
+        for (const id of Object.keys(SCHEMATIC_FILES)) {
+          SCHEMATIC_FILES[id].sort((a, b) => a.name.localeCompare(b.name, "ru"));
+        }
+        renderSidebar();
+        renderMain();
+      } catch (error) {
+        console.error("Не удалось получить список схем из GitHub:", error);
+        const container = document.getElementById("ticketFilesContainer");
+        if (container) {
+          container.innerHTML = '<p style="font-size:13px;color:var(--warning);margin-top:12px;">Не удалось загрузить список файлов с GitHub. Проверь доступность репозитория и папки schemes/.</p>';
+        }
+      }
+    }
 
     /* ==========================================================================
        2. ПОЛНЫЕ ДАННЫЕ ПО ВСЕМ 26 ЭКЗАМЕНАЦИОННЫМ БИЛЕТАМ
@@ -1728,6 +1774,7 @@
     // Первый рендер
     renderSidebar();
     renderMain();
+    loadSchematicFiles();
   </script>
 </body>
 </html>
