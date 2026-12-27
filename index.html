@@ -1,7 +1,1894 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ЭКЗАМЕН · ПМ.01</title><link rel="stylesheet" href="style.css"></head><body>
-<aside><div class="logo">ЭК<span>·</span></div><b>ЭКЗАМЕН</b><small>ПМ.01 · ЦИФРОВЫЕ СИСТЕМЫ</small><hr><button id="all">Все билеты <i id="total">26</i></button><button id="doneFilter">Изученные <i id="doneCount">0</i></button><div class="sidefoot">Работает на GitHub Pages<br>Без сервера и регистрации</div></aside>
-<main><header><span>ПОДГОТОВКА К ЭКЗАМЕНУ</span><button id="theme">◐</button></header><section id="home"><div class="hero"><small>ЭКЗАМЕНАЦИОННЫЙ ТРЕНАЖЁР</small><h1>Подготовься.<br><em>Сдай уверенно.</em></h1><p>Все 26 билетов по проектированию цифровых систем — ответы, формулы и материалы.</p><div class="stats"><b>26<small>билетов</small></b><b id="progress">0<small>изучено</small></b><b id="percent">0%<small>прогресс</small></b></div></div>
-<div class="heading"><div><small>БИБЛИОТЕКА</small><h2>Экзаменационные билеты</h2></div><span id="shown">26 материалов</span></div><div class="tools"><input id="search" placeholder="Поиск по номеру, теме или содержанию…"><select id="sort"><option value="asc">По порядку</option><option value="desc">Сначала последние</option></select></div><div id="grid" class="grid"></div></section>
-<section id="detail" hidden><button id="back" class="back">← Все билеты</button><div class="detailhead"><div><small id="number"></small><h1 id="title"></h1></div><button id="mark">✓ Отметить изученным</button></div><div id="tags" class="tags"></div><article class="task"><small>ЗАДАНИЕ ИЗ БИЛЕТА</small><p id="task"></p></article><h2>Ответ и решение</h2><div id="answer"></div><div id="note" class="note" hidden></div>
-<article class="uploads"><div><small>МАТЕРИАЛЫ К БИЛЕТУ</small><h3>Схема и дополнительные файлы</h3><p>Загрузи ZIP-архив со схемой (например, Билет-01.zip), PDF или изображение — файл прикрепится к этому билету.</p></div><label class="upload">＋ Добавить схему<input id="files" type="file" accept="image/*,.pdf,.zip,application/zip,application/x-zip-compressed" multiple hidden></label><div id="filelist" class="filelist">Пока нет прикреплённых файлов.</div><small class="hint">Файлы, добавленные здесь, видны только в этом браузере. Чтобы схема была общей для всех, добавь её в папку <code>schemes/</code> репозитория GitHub.</small></article>
-<div class="pager"><button id="prev">← Предыдущий</button><button id="next">Следующий билет →</button></div></section><footer>ПМ.01 · Проектирование цифровых систем · 09.02.01</footer></main><script src="tickets.js"></script><script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ПМ. 01 Проектирование цифровых систем — Экзаменационные билеты (1–26)</title>
+  <style>
+    /* ==========================================================================
+       CSS-переменные (Темы: темная инженерная по умолчанию и чистая светлая)
+       ========================================================================== */
+    :root {
+      --bg-body: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-surface-hover: #263449;
+      --bg-elevated: #0b1120;
+      --border: #334155;
+      --border-light: #475569;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+      --sidebar-w: 320px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="light"] {
+      --bg-body: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-surface-hover: #f8fafc;
+      --bg-elevated: #f8fafc;
+      --border: #e2e8f0;
+      --border-light: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --success: #16a34a;
+      --success-soft: rgba(22, 163, 74, 0.1);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.1);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.1);
+      --shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       Верхняя шапка
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* ==========================================================================
+       Основная сетка: Боковая панель + Контент
+       ========================================================================== */
+    .layout {
+      display: flex;
+      flex: 1;
+      min-height: calc(100vh - 65px);
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      height: calc(100vh - 65px);
+      position: sticky;
+      top: 65px;
+    }
+
+    .sidebar-controls {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0b1120;
+    }
+
+    [data-theme="light"] .chip.active {
+      color: #fff;
+    }
+
+    .ticket-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ticket-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ticket-item:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border);
+    }
+
+    .ticket-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .ticket-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ticket-num {
+      font-weight: 700;
+      font-size: 13px;
+      font-family: var(--font-mono);
+      color: var(--accent);
+    }
+
+    .ticket-title {
+      font-size: 12.5px;
+      color: var(--text-main);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .ticket-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .badge-easy { background: var(--success-soft); color: var(--success); }
+    .badge-medium { background: var(--warning-soft); color: var(--warning); }
+    .badge-hard { background: var(--danger-soft); color: var(--danger); }
+    .badge-tech { background: var(--purple-soft); color: var(--purple); }
+    .badge-file { background: var(--accent-soft); color: var(--accent); }
+
+    /* ==========================================================================
+       Рабочая область (Карточка билета)
+       ========================================================================== */
+    .main {
+      flex: 1;
+      padding: 24px 28px 60px;
+      max-width: 1040px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .ticket-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+    }
+
+    .ticket-header h2 {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-top: 6px;
+    }
+
+    .header-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-arrows {
+      display: flex;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+    }
+
+    .task-box {
+      background: var(--bg-elevated);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 14.5px;
+      color: var(--text-main);
+    }
+
+    .formula-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--accent);
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    .chips-info {
+      font-size: 14px;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* Таблицы */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-elevated);
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: var(--bg-surface-hover);
+    }
+
+    .truth-table th, .truth-table td {
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+
+    .val-1 {
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .val-0 {
+      color: var(--text-dim);
+    }
+
+    /* Инструкция DipTrace */
+    .steps-list {
+      padding-left: 20px;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Блок загрузки файлов */
+    .dropzone {
+      border: 2px dashed var(--border-light);
+      border-radius: var(--radius);
+      padding: 24px 16px;
+      text-align: center;
+      background: var(--bg-elevated);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .dropzone p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .file-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      flex-wrap: wrap;
+    }
+
+    .file-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .file-thumb {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #000;
+      flex-shrink: 0;
+    }
+
+    .file-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .file-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .file-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .code-hint {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .code-hint code {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Модальное окно превью */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 90vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      width: 820px;
+    }
+
+    .modal-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-elevated);
+      min-height: 200px;
+    }
+
+    .modal-body img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 6px;
+    }
+
+    .modal-body iframe {
+      width: 100%;
+      height: 70vh;
+      border: none;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    /* Уведомления (Toast) */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Адаптивность для мобильных */
+    @media (max-width: 900px) {
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 65px;
+        z-index: 50;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        box-shadow: var(--shadow);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .main {
+        padding: 16px 14px 50px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Верхняя панель -->
+  <header class="topbar">
+    <div class="brand">
+      <button class="btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть список билетов">☰</button>
+      <div class="brand-icon">ПМ01</div>
+      <div class="brand-text">
+        <h1>ПМ. 01 Проектирование цифровых систем</h1>
+        <p>09.02.01 Компьютерные системы и комплексы · РФ ГБПОУ ВО «ГПК» · 2026 г.</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn" id="themeToggle" title="Переключить тему">☀️ Светлая</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Боковая панель со списком всех 26 билетов -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-controls">
+        <input
+          type="text"
+          class="search-input"
+          id="searchInput"
+          placeholder="Поиск: номер, тема, микросхема..."
+          autocomplete="off"
+        >
+        <div class="filters" id="filterChips">
+          <button class="chip active" data-filter="all">Все (26)</button>
+          <button class="chip" data-filter="easy">Легкие</button>
+          <button class="chip" data-filter="TTLS">ТТЛШ</button>
+          <button class="chip" data-filter="CMOS">МОП/КМОП</button>
+          <button class="chip" data-filter="SMD">74HC SMD</button>
+          <button class="chip" data-filter="AVR">AVR/МК</button>
+        </div>
+      </div>
+      <div class="ticket-list" id="ticketList"></div>
+    </aside>
+
+    <!-- Основная область -->
+    <main class="main" id="mainContent"></main>
+  </div>
+
+  <!-- Модальное окно для превью изображений и PDF -->
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <strong id="modalTitle">Просмотр файла</strong>
+        <button class="btn btn-sm" id="modalCloseBtn">✕ Закрыть</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Контейнер уведомлений -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    /* ==========================================================================
+       1. СТАТИЧЕСКИЕ ФАЙЛЫ СХЕМ (КУДА ДОБАВЛЯТЬ СВОИ ФАЙЛЫ В КОДЕ)
+       --------------------------------------------------------------------------
+       Если вы размещаете сайт локально или на хостинге, создайте рядом с
+       index.html папку `schemes/` и пропишите пути к файлам ниже по номеру билета.
+       Пример:
+         1: [{ name: "Bilet_01_Schematic.dch", path: "schemes/bilet_01.dch", desc: "Схема DipTrace" }]
+       ========================================================================== */
+    const SCHEMATIC_FILES = {
+      1: [{ name: "Билет-01.zip", path: "schemes/Билет-01.zip", type: "application/zip", desc: "Архив схемы к билету №1" }],
+      2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 10: [],
+      11: [], 12: [], 13: [], 14: [], 15: [], 16: [], 17: [], 18: [], 19: [], 20: [],
+      21: [], 22: [], 23: [], 24: [], 25: [], 26: []
+    };
+
+    /* ==========================================================================
+       2. ПОЛНЫЕ ДАННЫЕ ПО ВСЕМ 26 ЭКЗАМЕНАЦИОННЫМ БИЛЕТАМ
+       ========================================================================== */
+    const BASE_DIP_GUIDE = [
+      "В модуле DipTrace Schematic создайте принципиальную схему, присвойте позиционные обозначения (DD, R, C, HL, XP) и назначьте корпуса.",
+      "Выполните File → Convert to PCB (перенос схемы и списка цепей в PCB Layout).",
+      "Установите блокировочный керамический конденсатор 0,1 мкФ максимально близко к выводам питания каждой микросхемы.",
+      "Задайте ширину дорожек: питание VCC/VDD и общий провод GND — 0,6–1,0 мм; сигнальные цепи — 0,25–0,4 мм.",
+      "Свободные области платы залейте полигоном GND (Copper Pour), запустите трассировку и проверьте DRC (Verify → Check Design Rules)."
+    ];
+
+    const BASE_SMD_GUIDE = [
+      "В DipTrace Schematic выберите компоненты серии 74HC в корпусе SOIC-14 (SMD) и конденсаторы типоразмера 0805.",
+      "Выполните экспорт схемы в PCB Layout (File → Convert to PCB).",
+      "Разместите блокировочные конденсаторы 0,1 мкФ (0805) вплотную к выводу 14 (VCC) и выводу 7 (GND) каждой микросхемы.",
+      "Соблюдайте технологические зазоры не менее 0,2 мм; цепи питания разводите шириной 0,5–0,8 мм, сигналы — 0,25–0,3 мм.",
+      "Используйте переходные отверстия (Vias) для соединения SMD-выводов GND с нижним полигоном земли. Запустите DRC."
+    ];
+
+    const TT_FUNC_1 = {
+      headers: ["X1", "X2", "X3", "¬X1∨X2∨¬X3", "X1∨¬X2∨¬X3", "X1∨¬X2∨X3", "Y"],
+      rows: [
+        [0,0,0, 1,1,1, 1],
+        [0,0,1, 1,1,1, 1],
+        [0,1,0, 1,1,0, 0],
+        [0,1,1, 1,0,1, 0],
+        [1,0,0, 1,1,1, 1],
+        [1,0,1, 0,1,1, 0],
+        [1,1,0, 1,1,1, 1],
+        [1,1,1, 1,1,1, 1]
+      ]
+    };
+
+    const TT_TABLE_2 = {
+      headers: ["X3", "X2", "X1", "Y"],
+      rows: [
+        [0,0,0, 0],
+        [0,0,1, 1],
+        [0,1,0, 1],
+        [0,1,1, 0],
+        [1,0,0, 1],
+        [1,0,1, 0],
+        [1,1,0, 1],
+        [1,1,1, 0]
+      ]
+    };
+
+    const TICKETS = [
+      {
+        id: 1,
+        title: "Логическая функция 3 аргументов (ТТЛШ, DIP-14)",
+        difficulty: "medium",
+        diffLabel: "Средний",
+        category: "TTLS",
+        catLabel: "ТТЛШ",
+        task: "Построить таблицу истинности и принципиальную схему, реализующую логическую функцию трех аргументов Y = (¬X1∨X2∨¬X3)*(X1∨¬X2∨¬X3)*(X1∨¬X2∨X3) на базе микросхем ТТЛШ-логики в DIP-корпусе. Представить характеристики, спецификацию и проект платы в DipTrace.",
+        truthTable: TT_FUNC_1,
+        formula: "Y = (¬X1 ∨ X2 ∨ ¬X3) · (X1 ∨ ¬X2 ∨ ¬X3) · (X1 ∨ ¬X2 ∨ X3)",
+        chips: "DD1 — К555ЛН1 (74LS04): 6×НЕ, DIP-14. DD2, DD3 — К555ЛЛ1 (74LS32): 4×2ИЛИ (каскадируются в 3ИЛИ), DIP-14. DD4 — К555ЛИ3 (74LS11): 3×3И, DIP-14. Параметры ТТЛШ (К555): Ucc = +5 В ±5%, U_OL ≤ 0,4 В, U_OH ≥ 2,7 В, t_зд ≈ 9–15 нс, P ≈ 2 мВт/вентиль.",
+        spec: [
+          ["DD1", "К555ЛН1 (74LS04)", "1", "6×НЕ, DIP-14"],
+          ["DD2, DD3", "К555ЛЛ1 (74LS32)", "2", "4×2ИЛИ, DIP-14"],
+          ["DD4", "К555ЛИ3 (74LS11)", "1", "3×3И, DIP-14"],
+          ["C1–C4", "Конденсатор 0,1 мкФ", "4", "Блокировочные"],
+          ["XP1", "Разъем PLS-5 (X1, X2, X3, +5В, GND)", "1", "Шаг 2,54 мм"],
+          ["XP2", "Разъем PLS-1 (Выход Y)", "1", "Шаг 2,54 мм"]
+        ],
+        pcbGuide: BASE_DIP_GUIDE
+      },
+      {
+        id: 2,
+        title: "Функция по таблице истинности — СКНФ (ТТЛШ, DIP-14)",
+        difficulty: "medium",
+        diffLabel: "Средний",
+        category: "TTLS",
+        catLabel: "ТТЛШ",
+        task: "На основе таблицы истинности построить принципиальную схему функции трех аргументов с использованием СКНФ на базе микросхем ТТЛШ-логики в DIP-корпусе. Представить характеристики, спецификацию и проект платы в DipTrace.",
+        truthTable: TT_TABLE_2,
+        formula: "СКНФ (по строкам Y = 0: 000, 011, 101, 111):\nY = (X3 ∨ X2 ∨ X1) · (X3 ∨ ¬X2 ∨ ¬X1) · (¬X3 ∨ X2 ∨ ¬X1) · (¬X3 ∨ ¬X2 ∨ ¬X1)",
+        chips: "Серия К555 (74LS), DIP-14: К555ЛН1 (6×НЕ), К555ЛЛ1 (4×2ИЛИ), К555ЛИ1 (4×2И для объединения 4 макс-термов). Питание +5 В ±5%, t_зд ≈ 9–15 нс.",
+        spec: [
+          ["DD1", "К555ЛН1 (74LS04)", "1", "6×НЕ, DIP-14"],
+          ["DD2, DD3", "К555ЛЛ1 (74LS32)", "2", "4×2ИЛИ, DIP-14"],
+          ["DD4", "К555ЛИ1 (74LS08)", "1", "4×2И, DIP-14"],
+          ["C1–C4", "Конденсатор 0,1 мкФ", "4", "Блокировочные"],
+          ["XP1, XP2", "Разъемы PLS-5, PLS-1", "2", "Входы/питание и выход Y"]
+        ],
+        pcbGuide: BASE_DIP_GUIDE
+      },
+      {
+        id: 3,
+        title: "Логическая функция 3 аргументов (МОП/КМОП, DIP-14)",
+        difficulty: "medium",
+        diffLabel: "Средний",
+        category: "CMOS",
+        catLabel: "МОП/КМОП",
+        task: "Построить таблицу истинности и принципиальную схему функции Y=(¬X1∨X2∨¬X3)*(X1∨¬X2∨¬X3)*(X1∨¬X2∨X3) на основе микросхем МОП-логики (КМОП) в DIP-корпусе.",
+        truthTable: TT_FUNC_1,
+        formula: "Y = (¬X1 ∨ X2 ∨ ¬X3) · (X1 ∨ ¬X2 ∨ ¬X3) · (X1 ∨ ¬X2 ∨ X3)",
+        chips: "Серия К561 (CD4000): DD1 — К561ЛН2 (CD4069, 6×НЕ), DD2 — К561ЛЕ10 (CD4025, 3×3ИЛИ-НЕ), DD3 — К561ЛА9 (CD4023, 3×3И-НЕ). U_DD = +3…+15 В, I_потр < 1 мкА, t_зд ≈ 40–90 нс.",
+        spec: [
+          ["DD1", "К561ЛН2 (CD4069)", "1", "6×НЕ, DIP-14"],
+          ["DD2", "К561ЛЕ10 (CD4025)", "1", "3×3ИЛИ-НЕ, DIP-14"],
+          ["DD3", "К561ЛА9 (CD4023)", "1", "3×3И-НЕ, DIP-14"],
+          ["C1–C3", "Конденсатор 0,1 мкФ", "3", "Блокировочные"],
+          ["XP1, XP2", "Разъемы PLS-5, PLS-1", "2", "Входы и выход"]
+        ],
+        pcbGuide: [...BASE_DIP_GUIDE, "Неиспользуемые входы КМОП-микросхем обязательно подключить к GND или VDD."]
+      },
+      {
+        id: 4,
+        title: "Функция по таблице истинности — СДНФ (МОП/КМОП, DIP-14)",
+        difficulty: "medium",
+        diffLabel: "Средний",
+        category: "CMOS",
+        catLabel: "МОП/КМОП",
+        task: "На основе таблицы истинности построить принципиальную схему функции трех аргументов на основе СДНФ с использованием микросхем МОП-логики (КМОП) в DIP-корпусе.",
+        truthTable: TT_TABLE_2,
+        formula: "СДНФ (по строкам Y = 1: 001, 010, 100, 110):\nY = (¬X3·¬X2·X1) ∨ (¬X3·X2·¬X1) ∨ (X3·¬X2·¬X1) ∨ (X3·X2·¬X1)",
+        chips: "DD1 — К561ЛН2 (CD4069), DD2/DD3 — К561ЛА9 (CD4023, 3×3И-НЕ), DD4 — К561ЛА8 (CD4012, 2×4И-НЕ — по де Моргану реализует 4ИЛИ). Питание +3…+15 В.",
+        spec: [
+          ["DD1", "К561ЛН2 (CD4069)", "1", "6×НЕ, DIP-14"],
+          ["DD2, DD3", "К561ЛА9 (CD4023)", "2", "3×3И-НЕ, DIP-14"],
+          ["DD4", "К561ЛА8 (CD4012)", "1", "2×4И-НЕ, DIP-14"],
+          ["C1–C4", "Конденсатор 0,1 мкФ", "4", "Блокировочные"],
+          ["XP1, XP2", "Разъемы PLS-5, PLS-1", "2", "Входы и выход"]
+        ],
+        pcbGuide: [...BASE_DIP_GUIDE, "Все свободные входы КМОП-элементов заземлить или подтянуть к VDD."]
+      },
+      {
+        id: 5,
+        title: "Асинхронный 3-разрядный счетчик на D-триггерах МОП",
+        difficulty: "medium",
+        diffLabel: "Средний",
+        category: "CMOS",
+        catLabel: "МОП/КМОП",
+        task: "Построить принципиальную схему асинхронного суммирующего двоичного трехразрядного счетчика на основе D-триггеров МОП-логики (DIP-корпус). Представить характеристики, спецификацию и проект платы в DipTrace.",
+        truthTable: null,
+        formula: "Счетный режим: D0=¬Q0, D1=¬Q1, D2=¬Q2; тактирование: CLK→C0, ¬Q0→C1, ¬Q1→C2 (переключение по фронту 0→1).",
+        chips: "2×К561ТМ2 (CD4013) — сдвоенные D-триггеры с асинхронными S и R, DIP-14. U_DD = +3…+15 В, f_max ≈ 3–5 МГц (при 5 В), I_потр < 5 мкА.",
+        spec: [
+          ["DD1, DD2", "К561ТМ2 (CD4013)", "2", "2×D-триггер, DIP-14"],
+          ["HL1–HL3", "Светодиод LED 3 мм", "3", "Индикация Q0–Q2"],
+          ["R1–R3", "Резистор 330 Ом", "3", "Токоограничивающие"],
+          ["C1, C2", "Конденсатор 0,1 мкФ", "2", "Блокировочные"],
+          ["XP1", "Разъем PLS-5 (CLK, R, VDD, GND)", "1", "Управление и питание"]
+        ],
+        pcbGuide: [...BASE_DIP_GUIDE, "Входы неиспользуемого 4-го триггера в DD2 обязательно подключить к GND."]
+      },
+      {
+        id: 6,
+        title: "3-разрядный суммирующий счетчик на JK-триггерах МОП",
+        difficulty: "medium",
+        diffLabel: "Средний",
+        category: "CMOS",
+        catLabel: "МОП/КМОП",
+        task: "Построить схему двоичного суммирующего трехразрядного счетчика на основе JK-триггеров МОП-логики (DIP-корпус). Представить характеристики, спецификацию и проект платы в DipTrace.",
+        truthTable: null,
+        formula: "Счетный режим: все входы J=K=1 (к VDD); S=R=0 (к GND). CLK→C0, ¬Q0→C1, ¬Q1→C2.",
+        chips: "2×К561ТК2 (CD4027) — два универсальных JK-триггера, DIP-16. U_DD = +3…+15 В, f_max ≈ 3–5 МГц при 5 В.",
+        spec: [
+          ["DD1, DD2", "К561ТК2 (CD4027)", "2", "2×JK-триггер, DIP-16"],
+          ["HL1–HL3", "Светодиод LED 3 мм", "3", "Индикация Q0–Q2"],
+          ["R1–R3", "Резистор 330 Ом", "3", "Токоограничивающие"],
+          ["C1, C2", "Конденсатор 0,1 мкФ", "2", "Блокировочные"],
+          ["XP1", "Разъем PLS-5 (CLK, R, VDD, GND)", "1", "Управление и питание"]
+        ],
+        pcbGuide: BASE_DIP_GUIDE
+      },
+      {
+        id: 7,
+        title: "Мультиплексор 8-битный (ТТЛШ, DIP-16)",
+        difficulty: "medium",
+        diffLabel: "Средний",
+        category: "TTLS",
+        catLabel: "ТТЛШ",
+        task: "Спроектировать плату для мультиплексирования 8-битного цифрового сигнала на основе мультиплексора ТТЛШ-логики (DIP-корпус) с контактными площадками/разъемами для входов, выходов и питания.",
+        truthTable: {
+          headers: ["E (строб)", "A2", "A1", "A0", "Выход Y", "Выход ¬Y"],
+          rows: [
+            [1,"X","X","X", 0, 1],
+            [0,0,0,0, "D0", "¬D0"],
+            [0,0,0,1, "D1", "¬D1"],
+            [0,0,1,0, "D2", "¬D2"],
+            [0,0,1,1, "D3", "¬D3"],
+            [0,1,0,0, "D4", "¬D4"],
+            [0,1,0,1, "D5", "¬D5"],
+            [0,1,1,0, "D6", "¬D6"],
+            [0,1,1,1, "D7", "¬D7"]
+          ]
+        },
+        formula: "Y = D_i, где i = A2·4 + A1·2 + A0 (при активном стробе E = 0).",
+        chips: "К555КП7 (74LS151) — 8-канальный мультиплексор 8→1 с прямым и инверсным выходами, DIP-16. Ucc = +5 В ±5%, I_потр ≈ 6–10 мА, t_зд ≈ 18–25 нс.",
+        spec: [
+          ["DD1", "К555КП7 (74LS151)", "1", "Мультиплексор 8→1, DIP-16"],
+          ["C1", "Конденсатор 0,1 мкФ", "1", "Блокировочный"],
+          ["XP1", "Разъем PLS-8 (D0–D7)", "1", "Информационные входы"],
+          ["XP2", "Разъем PLS-4 (A0–A2, E)", "1", "Адресные входы и строб"],
+          ["XP3", "Разъем PLS-4 (Y, ¬Y, +5В, GND)", "1", "Выходы и питание"]
+        ],
+        pcbGuide: BASE_DIP_GUIDE
+      },
+      {
+        id: 8,
+        title: "Демультиплексор 8-битный (ТТЛШ, DIP-16)",
+        difficulty: "medium",
+        diffLabel: "Средний",
+        category: "TTLS",
+        catLabel: "ТТЛШ",
+        task: "Спроектировать плату для демультиплексирования 8-битного цифрового сигнала на основе демультиплексора ТТЛШ-логики (DIP-корпус). Представить характеристики, таблицу истинности и спецификацию.",
+        truthTable: {
+          headers: ["A2", "A1", "A0", "Активный выход (=0)", "Остальные выходы"],
+          rows: [
+            [0,0,0, "¬Y0", 1],
+            [0,0,1, "¬Y1", 1],
+            [0,1,0, "¬Y2", 1],
+            [0,1,1, "¬Y3", 1],
+            [1,0,0, "¬Y4", 1],
+            [1,0,1, "¬Y5", 1],
+            [1,1,0, "¬Y6", 1],
+            [1,1,1, "¬Y7", 1]
+          ]
+        },
+        formula: "Активный режим: E1 = 0, E2 = 0, E3 = 1. Входной сигнал подается на E1 при фиксированных E2=0, E3=1.",
+        chips: "К555ИД7 (74LS138) — дешифратор-демультиплексор 3×8 с инверсными выходами ¬Y0–¬Y7, DIP-16. Питание +5 В ±5%.",
+        spec: [
+          ["DD1", "К555ИД7 (74LS138)", "1", "Демультиплексор 1→8, DIP-16"],
+          ["C1", "Конденсатор 0,1 мкФ", "1", "Блокировочный"],
+          ["XP1", "Разъем PLS-8 (¬Y0–¬Y7)", "1", "Выходы"],
+          ["XP2", "Разъем PLS-6 (A0–A2, E1–E3)", "1", "Управление"],
+          ["XP3", "Разъем PLS-2 (+5В, GND)", "1", "Питание"]
+        ],
+        pcbGuide: BASE_DIP_GUIDE
+      },
+      {
+        id: 9,
+        title: "Плата с индикатором для ATmega8 (DIP-28)",
+        difficulty: "hard",
+        diffLabel: "Сложный",
+        category: "AVR",
+        catLabel: "AVR/МК",
+        task: "По заданной схеме выполнить проект печатной платы схемы с индикатором для контроллера ATMEL Mega8 на основе DIP-корпуса (стабилизатор L7805, индикатор CPD-08011SR2/A, внешние кнопки SB1–SB5).",
+        truthTable: null,
+        formula: "Питание: X1 → L7805 (+5 В) с фильтрами C1/C2 и C3/C4 → VCC/AVCC (DD1). Сегменты A–G подключены к PD1–PD7 через R7–R13 (1 кОм).",
+        chips: "DD1 — ATmega8-16PU (DIP-28): Flash 8 КБ, SRAM 1 КБ, EEPROM 512 Б, до 16 МГц, 4,5–5,5 В. DA1 — L7805CV (TO-220): стабилизатор +5 В, до 1 А.",
+        spec: [
+          ["DD1", "ATmega8-16PU", "1", "DIP-28"],
+          ["DA1", "Стабилизатор L7805CV", "1", "TO-220"],
+          ["HG1", "Индикатор CPD-08011SR2/A", "1", "7-сегментный, ОА"],
+          ["R1–R6", "Резистор 10 кОм, 0,25 Вт", "6", "Подтягивающие к VCC"],
+          ["R7–R13", "Резистор 1 кОм, 0,25 Вт", "7", "Ограничение тока сегментов"],
+          ["C1, C2", "100 мкФ×16 В, 470 мкФ×25 В", "2", "Электролитические"],
+          ["C3–C5", "Конденсатор 0,1 мкФ", "3", "Блокировочные"],
+          ["X1", "Клеммник DG301-5.0-2P", "1", "Вход питания"]
+        ],
+        pcbGuide: [...BASE_DIP_GUIDE, "Для стабилизатора L7805 предусмотрите посадочное место под радиатор/теплоотвод. Кнопки SB1–SB5 выносятся на разъем."]
+      },
+      {
+        id: 10,
+        title: "Плата с индикатором часов на ATtiny2313 (DIP-20)",
+        difficulty: "hard",
+        diffLabel: "Сложный",
+        category: "AVR",
+        catLabel: "AVR/МК",
+        task: "По заданной схеме выполнить проект печатной платы схемы с индикатором для часов для контроллера ATtiny2313 на основе DIP-корпуса.",
+        truthTable: null,
+        formula: "Динамическая индикация: 4-разрядный индикатор CC56-12SRWA (ОК), тактирование от кварца Z1 = 10 МГц (C1, C2 = 22 пФ).",
+        chips: "DD1 — ATtiny2313-20PU (DIP-20): Flash 2 КБ, SRAM 128 Б, EEPROM 128 Б, до 20 МГц, 18 линий I/O, 2,7–5,5 В.",
+        spec: [
+          ["DD1", "ATtiny2313-20PU", "1", "DIP-20"],
+          ["HL1", "Индикатор CC56-12SRWA", "1", "4-разрядный, ОК"],
+          ["Z1", "Кварц 10 МГц", "1", "HC-49/U"],
+          ["C1, C2", "Конденсатор 22 пФ", "2", "Обвязка кварца"],
+          ["C3", "Конденсатор 0,1 мкФ", "1", "Блокировочный"],
+          ["R1–R3", "Резистор 10 кОм", "3", "Подтяжка Reset и кнопок"],
+          ["R4–R11", "Резистор 100 Ом", "8", "Сегменты индикатора"],
+          ["S1–S3", "Кнопка тактовая 6×6 мм", "3", "Управление"],
+          ["Jmp1", "Разъем PLS-2 (5V DC)", "1", "Питание"]
+        ],
+        pcbGuide: [...BASE_DIP_GUIDE, "Кварц Z1 и конденсаторы C1, C2 расположите вплотную к выводам 4 и 5 (XTAL1, XTAL2)."]
+      },
+      {
+        id: 11,
+        title: "Плата часов на ATmega16 (DIP-40) с резервным питанием",
+        difficulty: "hard",
+        diffLabel: "Сложный",
+        category: "AVR",
+        catLabel: "AVR/МК",
+        task: "По заданной схеме выполнить проект печатной платы схемы с индикатором для часов для контроллера ATmega16 на основе DIP-корпуса (5-разрядный индикатор, кварц 32.768 кГц, батарея CR2032, ключ BC847B).",
+        truthTable: null,
+        formula: "Резервное питание: диоды Шоттки D1/D2 переключают схему на CR2032 при пропадании +5 В; транзистор Q1 (BC847B) управляет линией P_ON.",
+        chips: "U1 — ATmega16-16PU (DIP-40): Flash 16 КБ, SRAM 1 КБ, EEPROM 512 Б, 32 линии I/O, 8-канальный АЦП, до 16 МГц. Q1 — BC847B (NPN).",
+        spec: [
+          ["U1", "ATmega16-16PU", "1", "DIP-40"],
+          ["DISP1", "5-разрядный 7-сегм. индикатор", "1", "Динамическая индикация"],
+          ["Q1", "Транзистор BC847B", "1", "NPN, ключ P_ON"],
+          ["X1", "Кварц часовой 32,768 кГц", "1", "Цилиндрический 3×8 мм"],
+          ["D1, D2", "Диод Шоттки (1N5819/BAT54)", "2", "Развязка питания"],
+          ["BAT1", "Держатель CR2032", "1", "Резервное питание 3 В"],
+          ["R1, R3, R11", "Резистор 10 кОм", "3", "Цепи смещения и Reset"],
+          ["R4–R10", "Резистор 220–330 Ом", "7", "Ограничение тока сегментов"],
+          ["C2, C4", "Конденсатор 10 мкФ×16 В", "2", "Фильтрующие"],
+          ["C3", "Конденсатор 100 нФ", "1", "Блокировочный"],
+          ["B1, B2", "Кнопка тактовая 6×6 мм", "2", "SH, SM"]
+        ],
+        pcbGuide: [...BASE_DIP_GUIDE, "Часовой кварц 32,768 кГц ставьте максимально близко к выводам 28 и 29 (TOSC1, TOSC2)."]
+      },
+      {
+        id: 12,
+        title: "Бегущий огонь на ATmega16 (DIP-40, 12 LED)",
+        difficulty: "hard",
+        diffLabel: "Сложный",
+        category: "AVR",
+        catLabel: "AVR/МК",
+        task: "По заданной схеме выполнить проект печатной платы схемы «бегущий огонь» для контроллера ATmega16 на основе DIP-корпуса (12 светодиодов).",
+        truthTable: null,
+        formula: "Управление LED1–LED12 осуществляется с портов PA0–PA7 и PC0–PC3 через токоограничивающие резисторы R1–R12.",
+        chips: "IC1 — ATmega16-16PU (DIP-40): 32 линии I/O, Flash 16 КБ, SRAM 1 КБ, питание +5 В.",
+        spec: [
+          ["IC1", "ATmega16-16PU", "1", "DIP-40"],
+          ["LED1–LED12", "Светодиод LED 5 мм", "12", "Линейка огней"],
+          ["R1–R12", "Резистор 220–330 Ом", "12", "Токоограничивающие"],
+          ["R13", "Резистор 4,7 кОм", "1", "Подтяжка RESET"],
+          ["C1", "Конденсатор 0,1 мкФ", "1", "Блокировочный"],
+          ["XP1", "Разъем PLS-2 (+5В, GND)", "1", "Питание"]
+        ],
+        pcbGuide: [...BASE_DIP_GUIDE, "Выстройте светодиоды LED1–LED12 в одну ровную линию с одинаковым шагом."]
+      },
+      {
+        id: 13,
+        title: "Бегущий огонь на ATtiny2313 (DIP-20, 12 LED)",
+        difficulty: "hard",
+        diffLabel: "Сложный",
+        category: "AVR",
+        catLabel: "AVR/МК",
+        task: "По заданной схеме выполнить проект печатной платы схемы с индикатором «бегущий огонь» для контроллера ATtiny2313 (DIP-20, 12 светодиодов, 3 кнопки, ISP).",
+        truthTable: null,
+        formula: "12 каналов светодиодов (A–L) через резисторы 300 Ом. Кнопки выбора эффекта на PD2–PD4.",
+        chips: "DD1 — ATtiny2313-20PU (DIP-20): Flash 2 КБ, SRAM 128 Б, 18 линий ввода/вывода, до 20 МГц.",
+        spec: [
+          ["DD1", "ATtiny2313-20PU", "1", "DIP-20"],
+          ["HL1–HL12", "Светодиод LED 3/5 мм", "12", "Каналы A–L"],
+          ["R1–R12", "Резистор 300 Ом", "12", "Токоограничивающие"],
+          ["R13", "Резистор 10 кОм", "1", "Подтяжка RESET"],
+          ["C1", "Конденсатор 100 нФ", "1", "Блокировочный"],
+          ["SB1–SB3", "Кнопка тактовая", "3", "Выбор эффекта"],
+          ["XP1", "Разъем PLS-6 (ISP/Питание)", "1", "RES, SCL, MISO, MOSI, GND, VCC"]
+        ],
+        pcbGuide: BASE_DIP_GUIDE
+      },
+      {
+        id: 14,
+        title: "Бегущий огонь: ATmega8 + регистр 74HC595",
+        difficulty: "hard",
+        diffLabel: "Сложный",
+        category: "AVR",
+        catLabel: "AVR/МК",
+        task: "По заданной схеме выполнить проект печатной платы «бегущий огонь» для контроллера ATmega8 (DIP-28) со сдвиговым регистром 74HC595 (DIP-16) и 8 светодиодами.",
+        truthTable: null,
+        formula: "Последовательная передача от ATmega8 к 74HC595 по трем линиям: SH_CP (такты), DS (данные), ST_CP (защелка).",
+        chips: "U1 — ATmega8-16PU (DIP-28). U2 — 74HC595N (DIP-16): 8-разрядный сдвиговый регистр с защелкой, Ucc = 2–6 В, ток выхода до 35 мА.",
+        spec: [
+          ["U1", "ATmega8-16PU", "1", "DIP-28"],
+          ["U2", "74HC595N", "1", "Сдвиговый регистр, DIP-16"],
+          ["D1–D8", "Светодиод LED-RED", "8", "Выходы Q0–Q7"],
+          ["R1–R8", "Резистор 300 Ом", "8", "Токоограничивающие"],
+          ["C1, C2", "Конденсатор 0,1 мкФ", "2", "Блокировочные U1, U2"],
+          ["XP1", "Разъем PLS-2 (+5В, GND)", "1", "Питание"]
+        ],
+        pcbGuide: [...BASE_DIP_GUIDE, "Дорожки SH_CP, DS и ST_CP между U1 и U2 прокладывайте короткими и параллельными."]
+      },
+      {
+        id: 15,
+        title: "Синхронный RS-триггер на ТТЛШ (DIP-14)",
+        difficulty: "easy",
+        diffLabel: "Легкий",
+        category: "TTLS",
+        catLabel: "ТТЛШ",
+        task: "Построить схему синхронного RS-триггера на основе логических элементов ТТЛШ-логики со статическим управлением. Представить таблицу истинности, параметры, спецификацию и плату в DipTrace.",
+        truthTable: {
+          headers: ["C", "S", "R", "Q(t+1)", "¬Q(t+1)", "Режим"],
+          rows: [
+            [0,"X","X", "Q(t)", "¬Q(t)", "Хранение"],
+            [1,0,0, "Q(t)", "¬Q(t)", "Хранение"],
+            [1,0,1, 0, 1, "Сброс"],
+            [1,1,0, 1, 0, "Установка"],
+            [1,1,1, "—", "—", "Запрещено"]
+          ]
+        },
+        formula: "Построение на 4 элементах 2И-НЕ (К555ЛА3): 2 входных вентиля стробирования по C + базовый RS-триггер.",
+        chips: "DD1 — К555ЛА3 (74LS00): 4×2И-НЕ, DIP-14. Ucc = +5 В ±5%, t_зд ≈ 9–15 нс, P ≈ 2 мВт/вентиль.",
+        spec: [
+          ["DD1", "К555ЛА3 (74LS00)", "1", "4×2И-НЕ, DIP-14"],
+          ["C1", "Конденсатор 0,1 мкФ", "1", "Блокировочный"],
+          ["XP1", "Разъем PLS-5 (R, S, C, +5В, GND)", "1", "Входы и питание"],
+          ["XP2", "Разъем PLS-2 (Q, ¬Q)", "1", "Выходы"]
+        ],
+        pcbGuide: BASE_DIP_GUIDE
+      },
+      {
+        id: 16,
+        title: "Синхронный JK-триггер на ТТЛШ (DIP-14)",
+        difficulty: "medium",
+        diffLabel: "Средний",
+        category: "TTLS",
+        catLabel: "ТТЛШ",
+        task: "Построить схему синхронного JK-триггера на основе логических элементов ТТЛШ-логики со статическим управлением. Представить таблицу истинности, параметры и спецификацию.",
+        truthTable: {
+          headers: ["C", "J", "K", "Q(t+1)", "Режим"],
+          rows: [
+            [0,"X","X", "Q(t)", "Хранение"],
+            [1,0,0, "Q(t)", "Хранение"],
+            [1,0,1, 0, "Сброс"],
+            [1,1,0, 1, "Установка"],
+            [1,1,1, "¬Q(t)", "Переключение (инверсия)"]
+          ]
+        },
+        formula: "Входные вентили 3И-НЕ (с обратными связями от Q и ¬Q) + базовый RS-триггер на 2И-НЕ.",
+        chips: "DD1 — К555ЛА4 (74LS10, 3×3И-НЕ), DD2 — К555ЛА3 (74LS00, 4×2И-НЕ), корпуса DIP-14.",
+        spec: [
+          ["DD1", "К555ЛА4 (74LS10)", "1", "3×3И-НЕ, DIP-14"],
+          ["DD2", "К555ЛА3 (74LS00)", "1", "4×2И-НЕ, DIP-14"],
+          ["C1, C2", "Конденсатор 0,1 мкФ", "2", "Блокировочные"],
+          ["XP1, XP2", "Разъемы PLS-5, PLS-2", "2", "Входы и выходы"]
+        ],
+        pcbGuide: BASE_DIP_GUIDE
+      },
+      {
+        id: 17,
+        title: "Синхронный RS-триггер на МОП (DIP-14)",
+        difficulty: "easy",
+        diffLabel: "Легкий",
+        category: "CMOS",
+        catLabel: "МОП/КМОП",
+        task: "Построить схему синхронного RS-триггера на основе логических элементов МОП-логики со статическим управлением. Сделать разводку в DipTrace.",
+        truthTable: {
+          headers: ["C", "S", "R", "Q(t+1)", "Режим"],
+          rows: [
+            [0,"X","X", "Q(t)", "Хранение"],
+            [1,0,0, "Q(t)", "Хранение"],
+            [1,0,1, 0, "Сброс"],
+            [1,1,0, 1, "Установка"],
+            [1,1,1, "—", "Запрещено"]
+          ]
+        },
+        formula: "4 элемента 2И-НЕ (К561ЛА7): стробирование входов S, R тактовым сигналом C + перекрестная связь RS-триггера.",
+        chips: "DD1 — К561ЛА7 (CD4011): 4×2И-НЕ, DIP-14. U_DD = +3…+15 В, I_потр < 1 мкА, t_зд ≈ 40–60 нс.",
+        spec: [
+          ["DD1", "К561ЛА7 (CD4011)", "1", "4×2И-НЕ, DIP-14"],
+          ["C1", "Конденсатор 0,1 мкФ", "1", "Блокировочный"],
+          ["XP1, XP2", "Разъемы PLS-5, PLS-2", "2", "Входы и выходы"]
+        ],
+        pcbGuide: BASE_DIP_GUIDE
+      },
+      {
+        id: 18,
+        title: "Синхронный JK-триггер на МОП (DIP-14)",
+        difficulty: "medium",
+        diffLabel: "Средний",
+        category: "CMOS",
+        catLabel: "МОП/КМОП",
+        task: "Построить схему синхронного JK-триггера на основе логических элементов МОП-логики со статическим управлением. Сделать разводку в DipTrace.",
+        truthTable: {
+          headers: ["C", "J", "K", "Q(t+1)", "Режим"],
+          rows: [
+            [0,"X","X", "Q(t)", "Хранение"],
+            [1,0,0, "Q(t)", "Хранение"],
+            [1,0,1, 0, "Сброс"],
+            [1,1,0, 1, "Установка"],
+            [1,1,1, "¬Q(t)", "Переключение"]
+          ]
+        },
+        formula: "Входная логика на 3И-НЕ (К561ЛА9) с перекрестными обратными связями + RS-триггер на 2И-НЕ (К561ЛА7).",
+        chips: "DD1 — К561ЛА9 (CD4023, 3×3И-НЕ), DD2 — К561ЛА7 (CD4011, 4×2И-НЕ), DIP-14.",
+        spec: [
+          ["DD1", "К561ЛА9 (CD4023)", "1", "3×3И-НЕ, DIP-14"],
+          ["DD2", "К561ЛА7 (CD4011)", "1", "4×2И-НЕ, DIP-14"],
+          ["C1, C2", "Конденсатор 0,1 мкФ", "2", "Блокировочные"],
+          ["XP1, XP2", "Разъемы PLS-5, PLS-2", "2", "Входы и выходы"]
+        ],
+        pcbGuide: BASE_DIP_GUIDE
+      },
+      {
+        id: 19,
+        title: "7-сегментный индикатор на дешифраторе ТТЛШ",
+        difficulty: "medium",
+        diffLabel: "Средний",
+        category: "TTLS",
+        catLabel: "ТТЛШ",
+        task: "Спроектировать схему, демонстрирующую одноразрядный 7-сегментный код на основе дешифратора ТТЛШ-логики с DIP-переключателем (DIP-16).",
+        truthTable: null,
+        formula: "Преобразование 4-битного двоично-десятичного кода (8-4-2-1) на входах A, B, C, D в код управления сегментами a–g индикатора.",
+        chips: "74LS47 (аналог КР514ИД2 для ОА), DIP-16. Выв. 1,2,6,7 — B, C, D, A; выв. 3,4,5 — LT, BI/RBO, RBI (подтягиваются к +5 В); выв. 9–15 — сегменты a–g.",
+        spec: [
+          ["DD1", "74LS47 (КР514ИД2)", "1", "Дешифратор, DIP-16, ОА"],
+          ["HG1", "Индикатор 7-сегментный (ОА)", "1", "1 разряд"],
+          ["SW1", "DIP-переключатель 4-поз.", "1", "Ввод кода A–D"],
+          ["R1–R4", "Резистор 10 кОм", "4", "Подтяжка входов"],
+          ["R5–R11", "Резистор 330 Ом", "7", "Ограничение тока сегментов"],
+          ["C1", "Конденсатор 0,1 мкФ", "1", "Блокировочный"]
+        ],
+        pcbGuide: BASE_DIP_GUIDE
+      },
+      {
+        id: 20,
+        title: "Полный одноразрядный сумматор КМОП",
+        difficulty: "medium",
+        diffLabel: "Средний",
+        category: "CMOS",
+        catLabel: "МОП/КМОП",
+        task: "Построить принципиальную схему полного сумматора на КМОП-логике. Входы — DIP-переключатель, индикация — светодиоды через резисторы 200 Ом. Разводка в DipTrace.",
+        truthTable: {
+          headers: ["A", "B", "Cin", "S (Сумма)", "Cout (Перенос)"],
+          rows: [
+            [0,0,0, 0, 0],
+            [0,0,1, 1, 0],
+            [0,1,0, 1, 0],
+            [0,1,1, 0, 1],
+            [1,0,0, 1, 0],
+            [1,0,1, 0, 1],
+            [1,1,0, 0, 1],
+            [1,1,1, 1, 1]
+          ]
+        },
+        formula: "S = A ⊕ B ⊕ Cin\nCout = (A · B) ∨ (Cin · (A ⊕ B))",
+        chips: "DD1 — К561ЛП2 (CD4070, 4×Искл.ИЛИ), DD2 — К561ЛИ2 (CD4081, 4×2И), DD3 — К561ЛЕ5 / CD4071 (4×2ИЛИ), DIP-14.",
+        spec: [
+          ["DD1", "К561ЛП2 (CD4070)", "1", "4×Искл.ИЛИ, DIP-14"],
+          ["DD2", "К561ЛИ2 (CD4081)", "1", "4×2И, DIP-14"],
+          ["DD3", "К561ЛЕ5 (CD4071)", "1", "4×2ИЛИ, DIP-14"],
+          ["SW1", "DIP-переключатель 3-поз.", "1", "A, B, Cin"],
+          ["HL1, HL2", "Светодиод LED 3 мм", "2", "Индикация S, Cout"],
+          ["R1, R2", "Резистор 200 Ом", "2", "Ограничение тока LED"],
+          ["R3–R5", "Резистор 10 кОм", "3", "Подтяжка входов"],
+          ["C1–C3", "Конденсатор 0,1 мкФ", "3", "Блокировочные"]
+        ],
+        pcbGuide: BASE_DIP_GUIDE
+      },
+      {
+        id: 21,
+        title: "Полусумматор КМОП (DIP-переключатель, LED)",
+        difficulty: "easy",
+        diffLabel: "Легкий",
+        category: "CMOS",
+        catLabel: "МОП/КМОП",
+        task: "Построить принципиальную схему полусумматора на элементах КМОП-логики с DIP-переключателем и светодиодами (ограничение тока резисторами 200 Ом). Разводка в DipTrace.",
+        truthTable: {
+          headers: ["A", "B", "S = A ⊕ B", "P = A · B"],
+          rows: [
+            [0,0, 0, 0],
+            [0,1, 1, 0],
+            [1,0, 1, 0],
+            [1,1, 0, 1]
+          ]
+        },
+        formula: "S = A ⊕ B\nP = A · B",
+        chips: "DD1 — К561ЛП2 (CD4070, 4×Искл.ИЛИ), DD2 — К561ЛИ2 (CD4081, 4×2И), DIP-14. U_DD = +3…+15 В.",
+        spec: [
+          ["DD1", "К561ЛП2 (CD4070)", "1", "4×Искл.ИЛИ, DIP-14"],
+          ["DD2", "К561ЛИ2 (CD4081)", "1", "4×2И, DIP-14"],
+          ["SW1", "DIP-переключатель 2-поз.", "1", "Входы A, B"],
+          ["HL1, HL2", "Светодиод LED 3 мм", "2", "Индикация S, P"],
+          ["R1, R2", "Резистор 200 Ом", "2", "Ограничение тока LED"],
+          ["R3, R4", "Резистор 10 кОм", "2", "Подтяжка входов"],
+          ["C1, C2", "Конденсатор 0,1 мкФ", "2", "Блокировочные"]
+        ],
+        pcbGuide: BASE_DIP_GUIDE
+      },
+      {
+        id: 22,
+        title: "Генератор импульсов на К561ЛН2 (DIP-14)",
+        difficulty: "easy",
+        diffLabel: "Легкий",
+        category: "CMOS",
+        catLabel: "МОП/КМОП",
+        task: "Построить схему генератора прямоугольных импульсов с изменяющейся скважностью на основе микросхемы К561ЛН2 (DIP-14). Представить спецификацию, характеристики и плату в DipTrace.",
+        truthTable: null,
+        formula: "Частота задается RC-цепью обратной связи (переменный резистор R1 = 1 кОм и конденсатор C1 = 100 мкФ). Три последовательных инвертора: 1→2, 3→4, 5→6.",
+        chips: "К561ЛН2 (CD4069) — 6 инверторов НЕ, DIP-14. Важно: в референсной картинке билета подписана К155ЛА3, но по заданию применяется К561ЛН2.",
+        spec: [
+          ["DD1", "К561ЛН2 (CD4069)", "1", "6×НЕ, DIP-14"],
+          ["R1", "Переменный резистор 1 кОм", "1", "Регулировка скважности"],
+          ["C1", "Конденсатор 100 мкФ×16 В", "1", "Электролитический"],
+          ["C2", "Конденсатор 0,1 мкФ", "1", "Блокировочный"],
+          ["XP1, XP2", "Разъемы PLS-2", "2", "Питание и выход"]
+        ],
+        pcbGuide: BASE_DIP_GUIDE
+      },
+      {
+        id: 23,
+        title: "Отладочная плата для AVR ATmega8-P",
+        difficulty: "hard",
+        diffLabel: "Сложный",
+        category: "AVR",
+        catLabel: "AVR/МК",
+        task: "Спроектировать отладочную плату для AVR микроконтроллера ATmega8-P (DIP-28): стабилизатор L7805, кварц, ISP BH-10, выводы портов на разъемах PLS/PBS.",
+        truthTable: null,
+        formula: "Линии программирования ISP (BH-10): MOSI, MISO, SCK, RESET, VCC (+5 В), GND. Порты PB, PC, PD выведены на разъемы PLS.",
+        chips: "IC1 — ATmega8-16PU (DIP-28), IC2 — L7805T (TO-220, +5 В / 1 А), Q1 — кварц 8/16 МГц (HC-49/U).",
+        spec: [
+          ["IC1", "ATmega8-16PU (MEGA8-P)", "1", "DIP-28"],
+          ["IC2", "Стабилизатор 7805T", "1", "TO-220"],
+          ["Q1", "Кварц 8/16 МГц", "1", "HC-49/U"],
+          ["C1, C6", "Конденсатор 100 мкФ×16 В", "2", "Электролитические"],
+          ["C2, C3", "Конденсатор 22 пФ", "2", "Для кварца"],
+          ["C4, C5, C7", "Конденсатор 0,1 мкФ", "3", "Блокировочные"],
+          ["D1, D2", "Диод 1N4148 / 1N4007", "2", "Защита Reset/питания"],
+          ["LED1", "Светодиод LED 3 мм", "1", "Индикация питания"],
+          ["R1, R2", "Резисторы 10 кОм, 330 Ом", "2", "Reset / LED"],
+          ["J1", "Разъем DCJ0202", "1", "Внешний БП"],
+          ["SV1, SV2, SV4", "PLS-6, PLS-6, PLS-8", "3", "Порты PB, PC, PD"],
+          ["SV3", "Разъем BH-10 (ISP)", "1", "Программирование AVR"]
+        ],
+        pcbGuide: [...BASE_DIP_GUIDE, "Разведите линии ISP (SV3) без пересечений по возможности, подписав пины на шелкографии."]
+      },
+      {
+        id: 24,
+        title: "Функция 3 аргументов (74HC SMD, SOIC-14)",
+        difficulty: "hard",
+        diffLabel: "Сложный",
+        category: "SMD",
+        catLabel: "74HC SMD",
+        task: "Создать схему логической функции Y=(¬X1∨X2∨¬X3)*(X1∨¬X2∨¬X3)*(X1∨¬X2∨X3) и спроектировать плату в DipTrace на микросхемах серии 74HC для поверхностного монтажа (SOIC-14 / SOP).",
+        truthTable: TT_FUNC_1,
+        formula: "Y = (¬X1 ∨ X2 ∨ ¬X3) · (X1 ∨ ¬X2 ∨ ¬X3) · (X1 ∨ ¬X2 ∨ X3)",
+        chips: "Серия 74HC (High-speed CMOS), SMD SOIC-14: 74HC04D (6×НЕ), 74HC32D (4×2ИЛИ), 74HC11D (3×3И). Ucc = 2–6 В (типично +5 В), t_зд ≈ 8–12 нс.",
+        spec: [
+          ["DD1", "74HC04D (6×НЕ)", "1", "SOIC-14 (SMD)"],
+          ["DD2, DD3", "74HC32D (4×2ИЛИ)", "2", "SOIC-14 (SMD)"],
+          ["DD4", "74HC11D (3×3И)", "1", "SOIC-14 (SMD)"],
+          ["C1–C4", "Конденсатор 0,1 мкФ (0805)", "4", "SMD блокировочные"],
+          ["XP1, XP2", "Контактные площадки / PLS", "2", "Входы и выход"]
+        ],
+        pcbGuide: BASE_SMD_GUIDE
+      },
+      {
+        id: 25,
+        title: "Функция по таблице — СДНФ (74HC SMD, SOIC-14)",
+        difficulty: "hard",
+        diffLabel: "Сложный",
+        category: "SMD",
+        catLabel: "74HC SMD",
+        task: "На основе таблицы истинности построить схему функции трех аргументов с помощью СДНФ и плату в DipTrace на микросхемах серии 74HC для поверхностного монтажа (SOIC-14).",
+        truthTable: TT_TABLE_2,
+        formula: "СДНФ: Y = (¬X3·¬X2·X1) ∨ (¬X3·X2·¬X1) ∨ (X3·¬X2·¬X1) ∨ (X3·X2·¬X1)",
+        chips: "Серия 74HC SMD SOIC-14: 74HC04D (6×НЕ), 74HC11D (3×3И), 74HC32D (4×2ИЛИ). Питание 2–6 В.",
+        spec: [
+          ["DD1", "74HC04D (6×НЕ)", "1", "SOIC-14 (SMD)"],
+          ["DD2, DD3", "74HC11D (3×3И)", "2", "SOIC-14 (SMD)"],
+          ["DD4", "74HC32D (4×2ИЛИ)", "1", "SOIC-14 (SMD)"],
+          ["C1–C4", "Конденсатор 0,1 мкФ (0805)", "4", "SMD блокировочные"],
+          ["XP1, XP2", "Контактные площадки", "2", "Входы и выход"]
+        ],
+        pcbGuide: BASE_SMD_GUIDE
+      },
+      {
+        id: 26,
+        title: "Функция 3 аргументов (74HC SMD, SOIC-14)",
+        difficulty: "hard",
+        diffLabel: "Сложный",
+        category: "SMD",
+        catLabel: "74HC SMD",
+        task: "Построить таблицу истинности и принципиальную схему функции Y=(¬X1∧X2∧¬X3)∨(X1∧X2∨¬X3)∨(X1∧¬X2∧X3) на микросхемах серии 74HC в корпусе SOIC-14/SOP.",
+        truthTable: {
+          headers: ["X1", "X2", "X3", "¬X1∧X2∧¬X3", "X1∧X2∨¬X3", "X1∧¬X2∧X3", "Y"],
+          rows: [
+            [0,0,0, 0,1,0, 1],
+            [0,0,1, 0,0,0, 0],
+            [0,1,0, 1,1,0, 1],
+            [0,1,1, 0,0,0, 0],
+            [1,0,0, 0,1,0, 1],
+            [1,0,1, 0,0,1, 1],
+            [1,1,0, 0,1,0, 1],
+            [1,1,1, 0,1,0, 1]
+          ]
+        },
+        formula: "Y = (¬X1 ∧ X2 ∧ ¬X3) ∨ (X1 ∧ X2 ∨ ¬X3) ∨ (X1 ∧ ¬X2 ∧ X3)",
+        chips: "Серия 74HC SMD SOIC-14: 74HC04D (6×НЕ), 74HC11D (3×3И), 74HC08D (4×2И), 74HC32D (4×2ИЛИ). Питание +5 В.",
+        spec: [
+          ["DD1", "74HC04D (6×НЕ)", "1", "SOIC-14 (SMD)"],
+          ["DD2", "74HC11D (3×3И)", "1", "SOIC-14 (SMD)"],
+          ["DD3", "74HC08D (4×2И)", "1", "SOIC-14 (SMD)"],
+          ["DD4", "74HC32D (4×2ИЛИ)", "1", "SOIC-14 (SMD)"],
+          ["C1–C4", "Конденсатор 0,1 мкФ (0805)", "4", "SMD блокировочные"],
+          ["XP1, XP2", "Контактные площадки", "2", "Входы и выход"]
+        ],
+        pcbGuide: BASE_SMD_GUIDE
+      }
+    ];
+
+    /* ==========================================================================
+       3. СОСТОЯНИЕ ПРИЛОЖЕНИЯ И ХРАНИЛИЩЕ ФАЙЛОВ (localStorage)
+       ========================================================================== */
+    const STORAGE_KEY_FILES = "pm01_uploaded_files_v1";
+    const STORAGE_KEY_THEME = "pm01_theme_v1";
+    const MAX_DATAURL_BYTES = 1.5 * 1024 * 1024; // ~1.5 МБ для сохранения превью в localStorage
+
+    let state = {
+      selectedId: 1,
+      search: "",
+      filter: "all",
+      uploadedFiles: loadUploadedFiles()
+    };
+
+    function loadUploadedFiles() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_FILES) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveUploadedFiles() {
+      try {
+        localStorage.setItem(STORAGE_KEY_FILES, JSON.stringify(state.uploadedFiles));
+        return true;
+      } catch {
+        showToast("Память браузера заполнена — файл добавлен только на текущую сессию.");
+        return false;
+      }
+    }
+
+    function showToast(text) {
+      const box = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = text;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function formatSize(bytes) {
+      if (bytes < 1024) return bytes + " Б";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " КБ";
+      return (bytes / (1024 * 1024)).toFixed(2) + " МБ";
+    }
+
+    function getTicketFilesCount(ticketId) {
+      const staticFiles = SCHEMATIC_FILES[ticketId] || [];
+      const localFiles = state.uploadedFiles[ticketId] || [];
+      return staticFiles.length + localFiles.length;
+    }
+
+    /* ==========================================================================
+       4. ФИЛЬТРАЦИЯ И РЕНДЕР СПИСКА БИЛЕТОВ
+       ========================================================================== */
+    function getFilteredTickets() {
+      const q = state.search.trim().toLowerCase();
+      return TICKETS.filter(t => {
+        if (state.filter === "easy" && t.difficulty !== "easy") return false;
+        if (["TTLS", "CMOS", "SMD", "AVR"].includes(state.filter) && t.category !== state.filter) return false;
+        if (!q) return true;
+        const hay = `${t.id} билет ${t.id} ${t.title} ${t.task} ${t.chips} ${t.catLabel}`.toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderSidebar() {
+      const list = document.getElementById("ticketList");
+      const items = getFilteredTickets();
+
+      if (!items.length) {
+        list.innerHTML = `<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:13px;">Ничего не найдено</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map(t => {
+        const activeClass = t.id === state.selectedId ? "active" : "";
+        const diffClass = t.difficulty === "easy" ? "badge-easy" : t.difficulty === "hard" ? "badge-hard" : "badge-medium";
+        const filesCount = getTicketFilesCount(t.id);
+        return `
+          <button class="ticket-item ${activeClass}" data-id="${t.id}">
+            <div class="ticket-item-top">
+              <span class="ticket-num">Билет №${t.id}</span>
+              <span class="badge ${diffClass}">${t.diffLabel}</span>
+            </div>
+            <div class="ticket-title">${t.title}</div>
+            <div class="ticket-meta">
+              <span class="badge badge-tech">${t.catLabel}</span>
+              ${filesCount > 0 ? `<span class="badge badge-file">📎 ${filesCount}</span>` : ""}
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      list.querySelectorAll(".ticket-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.selectedId = Number(btn.dataset.id);
+          renderSidebar();
+          renderMain();
+          document.getElementById("sidebar").classList.remove("open");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    /* ==========================================================================
+       5. РЕНДЕР КАРТОЧКИ ВЫБРАННОГО БИЛЕТА
+       ========================================================================== */
+    function renderTruthTable(tt) {
+      if (!tt) return "";
+      const head = tt.headers.map(h => `<th>${h}</th>`).join("");
+      const body = tt.rows.map(row => {
+        const tds = row.map((cell, idx) => {
+          const isLast = idx === row.length - 1;
+          let cls = "";
+          if (cell === 1) cls = "val-1";
+          else if (cell === 0) cls = "val-0";
+          return `<td class="${isLast ? cls : ""}">${cell}</td>`;
+        }).join("");
+        return `<tr>${tds}</tr>`;
+      }).join("");
+      return `
+        <div class="card">
+          <div class="section-title">📊 Таблица истинности</div>
+          <div class="table-wrap">
+            <table class="truth-table">
+              <thead><tr>${head}</tr></thead>
+              <tbody>${body}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFilesList(ticketId) {
+      const staticFiles = (SCHEMATIC_FILES[ticketId] || []).map((f, idx) => ({
+        ...f,
+        isStatic: true,
+        key: `static_${idx}`
+      }));
+      const localFiles = (state.uploadedFiles[ticketId] || []).map((f, idx) => ({
+        ...f,
+        isStatic: false,
+        idx
+      }));
+
+      const all = [...staticFiles, ...localFiles];
+      if (!all.length) {
+        return `<p style="font-size:13px;color:var(--text-muted);margin-top:12px;">К этому билету пока не прикреплены файлы схем или плат.</p>`;
+      }
+
+      return `<div class="file-list">` + all.map(f => {
+        const isImg = f.type && f.type.startsWith("image/") && f.dataUrl;
+        const isPdf = f.type === "application/pdf" && f.dataUrl;
+        const thumb = isImg ? `<img class="file-thumb" src="${f.dataUrl}" alt="${f.name}">` : `<div class="file-thumb" style="display:flex;align-items:center;justify-content:center;font-size:18px;">📄</div>`;
+        const href = f.isStatic ? f.path : (f.dataUrl || "");
+        const canPreview = f.isStatic ? /\.(png|jpg|jpeg|webp|pdf)$/i.test(f.path) : (isImg || isPdf);
+
+        return `
+          <div class="file-item">
+            <div class="file-info">
+              ${thumb}
+              <div>
+                <div class="file-name">${f.name}</div>
+                <div class="file-meta">
+                  ${f.isStatic ? "Встроенный файл (schemes/)" : `${formatSize(f.size || 0)} · ${f.savedInStorage ? "Сохранено в браузере" : "Только метаданные (файл крупный)"}`}
+                </div>
+              </div>
+            </div>
+            <div class="file-actions">
+              ${canPreview ? `<button class="btn btn-sm" onclick="openPreview('${encodeURIComponent(f.name)}', '${encodeURIComponent(href)}', '${f.type || ""}')">👁 Открыть</button>` : ""}
+              ${href ? `<a class="btn btn-sm" href="${href}" download="${f.name}">⬇ Скачать</a>` : ""}
+              ${!f.isStatic ? `<button class="btn btn-sm btn-danger" onclick="deleteLocalFile(${ticketId}, ${f.idx})">🗑 Удалить</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("") + `</div>`;
+    }
+
+    function renderMain() {
+      const t = TICKETS.find(item => item.id === state.selectedId) || TICKETS[0];
+      const main = document.getElementById("mainContent");
+      const diffClass = t.difficulty === "easy" ? "badge-easy" : t.difficulty === "hard" ? "badge-hard" : "badge-medium";
+
+      const specRows = t.spec.map(r => `
+        <tr>
+          <td style="font-family:var(--font-mono);font-weight:700;">${r[0]}</td>
+          <td>${r[1]}</td>
+          <td style="text-align:center;">${r[2]}</td>
+          <td style="color:var(--text-muted);">${r[3]}</td>
+        </tr>
+      `).join("");
+
+      const pcbItems = t.pcbGuide.map(s => `<li>${s}</li>`).join("");
+
+      main.innerHTML = `
+        <div class="card">
+          <div class="ticket-header">
+            <div>
+              <div class="header-badges">
+                <span class="badge ${diffClass}">${t.diffLabel}</span>
+                <span class="badge badge-tech">${t.catLabel}</span>
+              </div>
+              <h2>Билет №${t.id}. ${t.title}</h2>
+            </div>
+            <div class="nav-arrows">
+              <button class="btn btn-sm" id="prevTicketBtn" ${t.id === 1 ? "disabled" : ""}>← Пред.</button>
+              <button class="btn btn-sm" id="nextTicketBtn" ${t.id === 26 ? "disabled" : ""}>След. →</button>
+            </div>
+          </div>
+          <div class="section-title">📝 Задание</div>
+          <div class="task-box">${t.task}</div>
+        </div>
+
+        ${renderTruthTable(t.truthTable)}
+
+        <div class="card">
+          <div class="section-title">∑ Аналитическое выражение / принцип работы</div>
+          <div class="formula-box">${t.formula}</div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">🔌 Выбранные микросхемы и характеристики</div>
+          <p class="chips-info">${t.chips}</p>
+        </div>
+
+        <div class="card">
+          <div class="section-title">📋 Спецификация компонентов</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Поз. обозн.</th>
+                  <th>Наименование</th>
+                  <th style="text-align:center;">Кол.</th>
+                  <th>Примечание</th>
+                </tr>
+              </thead>
+              <tbody>${specRows}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">🛠 Проектирование печатной платы в DipTrace</div>
+          <ol class="steps-list">${pcbItems}</ol>
+        </div>
+
+        <div class="card">
+          <div class="section-title">📁 Файлы схем и плат (DipTrace)</div>
+          <div class="dropzone" id="dropzone">
+            <p>Перетащите сюда файлы <strong>.dch, .dip, .png, .jpg, .pdf, .zip</strong> или нажмите кнопку</p>
+            <button class="btn btn-primary" type="button" id="pickFileBtn">+ Загрузить файл</button>
+            <input type="file" id="fileInput" multiple accept=".dch,.dip,.png,.jpg,.jpeg,.webp,.pdf,.zip,.net,.xml" style="display:none;">
+          </div>
+          <div id="ticketFilesContainer">${renderFilesList(t.id)}</div>
+          <div class="code-hint">
+            <strong>Куда добавить файлы постоянно (в коде):</strong><br>
+            1. Создайте рядом с этим <code>index.html</code> папку <code>schemes/</code> и положите туда ваши файлы (например, <code>schemes/bilet_${t.id}.dch</code> или <code>.png</code>).<br>
+            2. Откройте <code>index.html</code> в редакторе, найдите объект <code>const SCHEMATIC_FILES = { ... }</code> и добавьте запись в массив <code>${t.id}: [ { name: "bilet_${t.id}.png", path: "schemes/bilet_${t.id}.png", type: "image/png" } ]</code>.
+          </div>
+        </div>
+      `;
+
+      // Навигация Пред/След
+      document.getElementById("prevTicketBtn")?.addEventListener("click", () => {
+        if (state.selectedId > 1) {
+          state.selectedId--;
+          renderSidebar();
+          renderMain();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+      document.getElementById("nextTicketBtn")?.addEventListener("click", () => {
+        if (state.selectedId < 26) {
+          state.selectedId++;
+          renderSidebar();
+          renderMain();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      // Загрузка файлов (кнопка + Drag & Drop)
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("fileInput");
+      const pickBtn = document.getElementById("pickFileBtn");
+
+      pickBtn.addEventListener("click", () => fileInput.click());
+      dropzone.addEventListener("click", (e) => {
+        if (e.target === dropzone || e.target.tagName === "P") fileInput.click();
+      });
+
+      fileInput.addEventListener("change", (e) => {
+        handleFiles(t.id, e.target.files);
+        fileInput.value = "";
+      });
+
+      dropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        handleFiles(t.id, e.dataTransfer.files);
+      });
+    }
+
+    /* ==========================================================================
+       6. ОБРАБОТКА ЗАГРУЖЕННЫХ ФАЙЛОВ
+       ========================================================================== */
+    function handleFiles(ticketId, fileList) {
+      if (!fileList || !fileList.length) return;
+      if (!state.uploadedFiles[ticketId]) state.uploadedFiles[ticketId] = [];
+
+      Array.from(fileList).forEach(file => {
+        const record = {
+          name: file.name,
+          size: file.size,
+          type: file.type || "application/octet-stream",
+          savedInStorage: false,
+          dataUrl: null
+        };
+
+        if (file.size <= MAX_DATAURL_BYTES) {
+          const reader = new FileReader();
+          reader.onload = () => {
+            record.dataUrl = reader.result;
+            record.savedInStorage = true;
+            state.uploadedFiles[ticketId].push(record);
+            saveUploadedFiles();
+            renderSidebar();
+            document.getElementById("ticketFilesContainer").innerHTML = renderFilesList(ticketId);
+            showToast(`Файл «${file.name}» прикреплен к билету №${ticketId}`);
+          };
+          reader.readAsDataURL(file);
+        } else {
+          state.uploadedFiles[ticketId].push(record);
+          saveUploadedFiles();
+          renderSidebar();
+          document.getElementById("ticketFilesContainer").innerHTML = renderFilesList(ticketId);
+          showToast(`Крупный файл «${file.name}» добавлен (только имя/размер).`);
+        }
+      });
+    }
+
+    window.deleteLocalFile = function(ticketId, idx) {
+      if (!state.uploadedFiles[ticketId]) return;
+      state.uploadedFiles[ticketId].splice(idx, 1);
+      saveUploadedFiles();
+      renderSidebar();
+      document.getElementById("ticketFilesContainer").innerHTML = renderFilesList(ticketId);
+      showToast("Файл удален");
+    };
+
+    window.openPreview = function(encodedName, encodedSrc, type) {
+      const name = decodeURIComponent(encodedName);
+      const src = decodeURIComponent(encodedSrc);
+      const modal = document.getElementById("previewModal");
+      const title = document.getElementById("modalTitle");
+      const body = document.getElementById("modalBody");
+
+      title.textContent = name;
+      if (type === "application/pdf" || /\.pdf$/i.test(name)) {
+        body.innerHTML = `<iframe src="${src}"></iframe>`;
+      } else {
+        body.innerHTML = `<img src="${src}" alt="${name}">`;
+      }
+      modal.classList.add("open");
+    };
+
+    /* ==========================================================================
+       7. ИНИЦИАЛИЗАЦИЯ СОБЫТИЙ И ТЕМЫ
+       ========================================================================== */
+    document.getElementById("modalCloseBtn").addEventListener("click", () => {
+      document.getElementById("previewModal").classList.remove("open");
+      document.getElementById("modalBody").innerHTML = "";
+    });
+    document.getElementById("previewModal").addEventListener("click", (e) => {
+      if (e.target.id === "previewModal") {
+        e.currentTarget.classList.remove("open");
+        document.getElementById("modalBody").innerHTML = "";
+      }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderSidebar();
+    });
+
+    document.querySelectorAll("#filterChips .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.filter = chip.dataset.filter;
+        renderSidebar();
+      });
+    });
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("open");
+    });
+
+    const themeBtn = document.getElementById("themeToggle");
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeBtn.textContent = theme === "dark" ? "☀️ Светлая" : "🌙 Темная";
+      localStorage.setItem(STORAGE_KEY_THEME, theme);
+    }
+    const savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || "dark";
+    applyTheme(savedTheme);
+    themeBtn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // Первый рендер
+    renderSidebar();
+    renderMain();
+  </script>
+</body>
+</html>
