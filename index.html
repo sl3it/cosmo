@@ -492,28 +492,6 @@
       gap: 6px;
     }
 
-    /* Блок загрузки файлов */
-    .dropzone {
-      border: 2px dashed var(--border-light);
-      border-radius: var(--radius);
-      padding: 24px 16px;
-      text-align: center;
-      background: var(--bg-elevated);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .dropzone:hover, .dropzone.dragover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .dropzone p {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
     .file-list {
       margin-top: 14px;
       display: flex;
@@ -565,24 +543,6 @@
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-    }
-
-    .code-hint {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    .code-hint code {
-      font-family: var(--font-mono);
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 1px 5px;
-      border-radius: 4px;
     }
 
     /* Модальное окно превью */
@@ -1469,36 +1429,15 @@
     ];
 
     /* ==========================================================================
-       3. СОСТОЯНИЕ ПРИЛОЖЕНИЯ И ХРАНИЛИЩЕ ФАЙЛОВ (localStorage)
+       3. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
        ========================================================================== */
-    const STORAGE_KEY_FILES = "pm01_uploaded_files_v1";
     const STORAGE_KEY_THEME = "pm01_theme_v1";
-    const MAX_DATAURL_BYTES = 1.5 * 1024 * 1024; // ~1.5 МБ для сохранения превью в localStorage
 
     let state = {
       selectedId: 1,
       search: "",
-      filter: "all",
-      uploadedFiles: loadUploadedFiles()
+      filter: "all"
     };
-
-    function loadUploadedFiles() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY_FILES) || "{}");
-      } catch {
-        return {};
-      }
-    }
-
-    function saveUploadedFiles() {
-      try {
-        localStorage.setItem(STORAGE_KEY_FILES, JSON.stringify(state.uploadedFiles));
-        return true;
-      } catch {
-        showToast("Память браузера заполнена — файл добавлен только на текущую сессию.");
-        return false;
-      }
-    }
 
     function showToast(text) {
       const box = document.getElementById("toastContainer");
@@ -1509,16 +1448,8 @@
       setTimeout(() => el.remove(), 3200);
     }
 
-    function formatSize(bytes) {
-      if (bytes < 1024) return bytes + " Б";
-      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " КБ";
-      return (bytes / (1024 * 1024)).toFixed(2) + " МБ";
-    }
-
     function getTicketFilesCount(ticketId) {
-      const staticFiles = SCHEMATIC_FILES[ticketId] || [];
-      const localFiles = state.uploadedFiles[ticketId] || [];
-      return staticFiles.length + localFiles.length;
+      return (SCHEMATIC_FILES[ticketId] || []).length;
     }
 
     /* ==========================================================================
@@ -1604,28 +1535,17 @@
     }
 
     function renderFilesList(ticketId) {
-      const staticFiles = (SCHEMATIC_FILES[ticketId] || []).map((f, idx) => ({
-        ...f,
-        isStatic: true,
-        key: `static_${idx}`
-      }));
-      const localFiles = (state.uploadedFiles[ticketId] || []).map((f, idx) => ({
-        ...f,
-        isStatic: false,
-        idx
-      }));
-
-      const all = [...staticFiles, ...localFiles];
-      if (!all.length) {
+      const files = SCHEMATIC_FILES[ticketId] || [];
+      if (!files.length) {
         return `<p style="font-size:13px;color:var(--text-muted);margin-top:12px;">К этому билету пока не прикреплены файлы схем или плат.</p>`;
       }
 
-      return `<div class="file-list">` + all.map(f => {
-        const isImg = f.type && f.type.startsWith("image/") && f.dataUrl;
-        const isPdf = f.type === "application/pdf" && f.dataUrl;
-        const thumb = isImg ? `<img class="file-thumb" src="${f.dataUrl}" alt="${f.name}">` : `<div class="file-thumb" style="display:flex;align-items:center;justify-content:center;font-size:18px;">📄</div>`;
-        const href = f.isStatic ? f.path : (f.dataUrl || "");
-        const canPreview = f.isStatic ? /\.(png|jpg|jpeg|webp|pdf)$/i.test(f.path) : (isImg || isPdf);
+      return `<div class="file-list">` + files.map(f => {
+        const href = f.path;
+        const canPreview = /\.(png|jpg|jpeg|webp|pdf)$/i.test(f.path);
+        const thumb = f.type && f.type.startsWith("image/")
+          ? `<img class="file-thumb" src="${href}" alt="${f.name}">`
+          : `<div class="file-thumb" style="display:flex;align-items:center;justify-content:center;font-size:18px;">📦</div>`;
 
         return `
           <div class="file-item">
@@ -1633,15 +1553,12 @@
               ${thumb}
               <div>
                 <div class="file-name">${f.name}</div>
-                <div class="file-meta">
-                  ${f.isStatic ? "Встроенный файл (schemes/)" : `${formatSize(f.size || 0)} · ${f.savedInStorage ? "Сохранено в браузере" : "Только метаданные (файл крупный)"}`}
-                </div>
+                <div class="file-meta">Файл из репозитория GitHub</div>
               </div>
             </div>
             <div class="file-actions">
               ${canPreview ? `<button class="btn btn-sm" onclick="openPreview('${encodeURIComponent(f.name)}', '${encodeURIComponent(href)}', '${f.type || ""}')">👁 Открыть</button>` : ""}
-              ${href ? `<a class="btn btn-sm" href="${href}" download="${f.name}">⬇ Скачать</a>` : ""}
-              ${!f.isStatic ? `<button class="btn btn-sm btn-danger" onclick="deleteLocalFile(${ticketId}, ${f.idx})">🗑 Удалить</button>` : ""}
+              <a class="btn btn-sm" href="${href}" download="${f.name}">⬇ Скачать</a>
             </div>
           </div>
         `;
@@ -1719,17 +1636,7 @@
 
         <div class="card">
           <div class="section-title">📁 Файлы схем и плат (DipTrace)</div>
-          <div class="dropzone" id="dropzone">
-            <p>Перетащите сюда файлы <strong>.dch, .dip, .png, .jpg, .pdf, .zip</strong> или нажмите кнопку</p>
-            <button class="btn btn-primary" type="button" id="pickFileBtn">+ Загрузить файл</button>
-            <input type="file" id="fileInput" multiple accept=".dch,.dip,.png,.jpg,.jpeg,.webp,.pdf,.zip,.net,.xml" style="display:none;">
-          </div>
           <div id="ticketFilesContainer">${renderFilesList(t.id)}</div>
-          <div class="code-hint">
-            <strong>Куда добавить файлы постоянно (в коде):</strong><br>
-            1. Создайте рядом с этим <code>index.html</code> папку <code>schemes/</code> и положите туда ваши файлы (например, <code>schemes/bilet_${t.id}.dch</code> или <code>.png</code>).<br>
-            2. Откройте <code>index.html</code> в редакторе, найдите объект <code>const SCHEMATIC_FILES = { ... }</code> и добавьте запись в массив <code>${t.id}: [ { name: "bilet_${t.id}.png", path: "schemes/bilet_${t.id}.png", type: "image/png" } ]</code>.
-          </div>
         </div>
       `;
 
@@ -1751,80 +1658,12 @@
         }
       });
 
-      // Загрузка файлов (кнопка + Drag & Drop)
-      const dropzone = document.getElementById("dropzone");
-      const fileInput = document.getElementById("fileInput");
-      const pickBtn = document.getElementById("pickFileBtn");
 
-      pickBtn.addEventListener("click", () => fileInput.click());
-      dropzone.addEventListener("click", (e) => {
-        if (e.target === dropzone || e.target.tagName === "P") fileInput.click();
-      });
-
-      fileInput.addEventListener("change", (e) => {
-        handleFiles(t.id, e.target.files);
-        fileInput.value = "";
-      });
-
-      dropzone.addEventListener("dragover", (e) => {
-        e.preventDefault();
-        dropzone.classList.add("dragover");
-      });
-      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
-      dropzone.addEventListener("drop", (e) => {
-        e.preventDefault();
-        dropzone.classList.remove("dragover");
-        handleFiles(t.id, e.dataTransfer.files);
-      });
     }
 
     /* ==========================================================================
-       6. ОБРАБОТКА ЗАГРУЖЕННЫХ ФАЙЛОВ
+       6. ПРОСМОТР СТАТИЧЕСКИХ ФАЙЛОВ
        ========================================================================== */
-    function handleFiles(ticketId, fileList) {
-      if (!fileList || !fileList.length) return;
-      if (!state.uploadedFiles[ticketId]) state.uploadedFiles[ticketId] = [];
-
-      Array.from(fileList).forEach(file => {
-        const record = {
-          name: file.name,
-          size: file.size,
-          type: file.type || "application/octet-stream",
-          savedInStorage: false,
-          dataUrl: null
-        };
-
-        if (file.size <= MAX_DATAURL_BYTES) {
-          const reader = new FileReader();
-          reader.onload = () => {
-            record.dataUrl = reader.result;
-            record.savedInStorage = true;
-            state.uploadedFiles[ticketId].push(record);
-            saveUploadedFiles();
-            renderSidebar();
-            document.getElementById("ticketFilesContainer").innerHTML = renderFilesList(ticketId);
-            showToast(`Файл «${file.name}» прикреплен к билету №${ticketId}`);
-          };
-          reader.readAsDataURL(file);
-        } else {
-          state.uploadedFiles[ticketId].push(record);
-          saveUploadedFiles();
-          renderSidebar();
-          document.getElementById("ticketFilesContainer").innerHTML = renderFilesList(ticketId);
-          showToast(`Крупный файл «${file.name}» добавлен (только имя/размер).`);
-        }
-      });
-    }
-
-    window.deleteLocalFile = function(ticketId, idx) {
-      if (!state.uploadedFiles[ticketId]) return;
-      state.uploadedFiles[ticketId].splice(idx, 1);
-      saveUploadedFiles();
-      renderSidebar();
-      document.getElementById("ticketFilesContainer").innerHTML = renderFilesList(ticketId);
-      showToast("Файл удален");
-    };
-
     window.openPreview = function(encodedName, encodedSrc, type) {
       const name = decodeURIComponent(encodedName);
       const src = decodeURIComponent(encodedSrc);
